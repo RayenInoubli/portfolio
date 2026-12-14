@@ -14,12 +14,13 @@
 .period {
   grid-column: 1 / span 3;
   padding-top: 0.7em;
-  transition: color 400ms var(--ease-out);
+  transition:
+    color 500ms var(--ease-out),
+    translate 700ms var(--ease-out);
 }
 
 .main {
   grid-column: 4 / span 7;
-  transition: transform 600ms var(--ease-out);
 }
 
 .company {
@@ -29,7 +30,9 @@
   font-size: clamp(1.75rem, 3.2vw, 3rem);
   line-height: 1;
   text-transform: uppercase;
-  transition: color 400ms var(--ease-out);
+  transition:
+    color 500ms var(--ease-out),
+    translate 700ms var(--ease-out);
 }
 
 .cover::after {
@@ -47,6 +50,13 @@
   margin-top: 16px;
   max-width: 58ch;
   color: var(--muted);
+  transition:
+    color 500ms var(--ease-out),
+    translate 700ms var(--ease-out);
+}
+
+.role {
+  transition: translate 700ms var(--ease-out);
 }
 
 /* Arrow only appears on hover (always visible on touch devices) */
@@ -59,24 +69,41 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .item {
+    transition: opacity 500ms var(--ease-out);
+  }
+
   .arrow {
     opacity: 0;
-    transform: translate(-6px, 6px);
+    transform: translate(-10px, 10px);
     transition:
-      opacity 400ms var(--ease-out),
-      transform 500ms var(--ease-out);
+      opacity 500ms var(--ease-out),
+      transform 700ms var(--ease-out);
   }
 
-  .item:hover .main {
-    transform: translateX(8px);
+  /* Focus the hovered row: dim the others */
+  :global(ol):has(.item:hover) .item:not(:hover) {
+    opacity: 0.4;
   }
 
+  /* Staggered drift: each layer moves a bit further */
   .item:hover .period {
     color: var(--text);
+    translate: 4px 0;
   }
 
   .item:hover .company {
     color: var(--accent);
+    translate: 12px 0;
+  }
+
+  .item:hover .role {
+    translate: 16px 0;
+  }
+
+  .item:hover .description {
+    color: var(--text);
+    translate: 20px 0;
   }
 
   .item:hover .arrow {
