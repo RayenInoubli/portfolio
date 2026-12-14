@@ -2,7 +2,8 @@ import ThemeToggle from "../theme-toggle/ThemeToggle";
 import styles from "./Header.module.css";
 
 const navItems = [
-  { label: "Work", href: "#work" },
+  // TODO: re-enable with Projects section
+  // { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
 ];
